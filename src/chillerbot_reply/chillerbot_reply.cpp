@@ -712,6 +712,25 @@ bool CChillerBotReply::Reply(const CChillerBotReplyChatMessage *pMsg, char *pRep
 		return true;
 	}
 
+	// fat
+	if(MsgLen < NameLen + 8 && (str_find_nocase(m_pMessage, " fat ") ||
+					   str_find_nocase(m_pMessage, " fat!") ||
+					   str_endswith_nocase(m_pMessage, " fat")))
+	{
+		WriteReplyBufFormat("%s ._.", m_pMessageAuthor);
+		return true;
+	}
+
+	// you fat
+	if(MsgLen < NameLen + 16 && (str_find_nocase(m_pMessage, " fat ") || str_find_nocase(m_pMessage, " fat!") || str_endswith_nocase(m_pMessage, " fat")) &&
+		(str_find(m_pMessage, " you ") ||
+			str_startswith_nocase(m_pMessage, "u ") ||
+			str_startswith_nocase(m_pMessage, "you ")))
+	{
+		WriteReplyBufFormat("%s: rude", m_pMessageAuthor);
+		return true;
+	}
+
 	// love
 	if(str_find_nocase(m_pMessage, "<3"))
 	{
