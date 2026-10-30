@@ -738,6 +738,13 @@ bool CChillerBotReply::Reply(const CChillerBotReplyChatMessage *pMsg, char *pRep
 		return true;
 	}
 
+	// spec
+	if(MsgLen < NameLen + 12 && str_find_nocase(m_pMessage, "spec") && !str_find_nocase(m_pMessage, "me"))
+	{
+		WriteReplyBufFormat("%s: I try to avoid random spec. Please shoot at me and then wait for me to do /spec", m_pMessageAuthor);
+		return true;
+	}
+
 	// love
 	if(str_find_nocase(m_pMessage, "<3"))
 	{
