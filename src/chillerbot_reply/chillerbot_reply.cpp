@@ -731,6 +731,13 @@ bool CChillerBotReply::Reply(const CChillerBotReplyChatMessage *pMsg, char *pRep
 		return true;
 	}
 
+	// last
+	if(MsgLen < NameLen + 16 && str_find_nocase(m_pMessage, "last"))
+	{
+		WriteReplyBufFormat("%s: ok ok chill I know", m_pMessageAuthor);
+		return true;
+	}
+
 	// love
 	if(str_find_nocase(m_pMessage, "<3"))
 	{
