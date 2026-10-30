@@ -702,6 +702,16 @@ bool CChillerBotReply::Reply(const CChillerBotReplyChatMessage *pMsg, char *pRep
 		return true;
 	}
 
+	// carry
+	if(MsgLen < NameLen + 16 && (str_find_nocase(m_pMessage, "carry") ||
+					    str_find_nocase(m_pMessage, "carri") ||
+					    str_find_nocase(m_pMessage, "kerri") ||
+					    str_find_nocase(m_pMessage, "kerri")))
+	{
+		WriteReplyBufFormat("you are carry %s", m_pMessageAuthor);
+		return true;
+	}
+
 	// love
 	if(str_find_nocase(m_pMessage, "<3"))
 	{
