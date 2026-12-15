@@ -93,14 +93,14 @@ elseif(WIN32)
 
   # definitions from ddnet
   # See https://learn.microsoft.com/en-us/windows/win32/winprog/using-the-windows-headers
-  add_compile_definitions(chillerbot_reply PRIVATE NOMINMAX) # windows.h shouldn't define min/max macros
-  add_compile_definitions(chillerbot_reply PRIVATE WIN32_LEAN_AND_MEAN) # windows.h shouldn't define the name IStorage
+  target_compile_definitions(chillerbot_reply PRIVATE NOMINMAX) # windows.h shouldn't define min/max macros
+  target_compile_definitions(chillerbot_reply PRIVATE WIN32_LEAN_AND_MEAN) # windows.h shouldn't define the name IStorage
   # 0x0501 (Windows XP) is required for mingw to get getaddrinfo to work
   # 0x0600 (Windows Vista) is required to use RegGetValueW and RegDeleteTreeW
-  add_compile_definitions(chillerbot_reply PRIVATE NTDDI_VERSION=0x06000000) # Minimum OS version (new macro, since Vista)
-  add_compile_definitions(chillerbot_reply PRIVATE _WIN32_WINNT=0x0600) # Minimum OS version (old macro, both must be defined)
-  add_compile_definitions(chillerbot_reply PRIVATE UNICODE) # Windows headers
-  add_compile_definitions(chillerbot_reply PRIVATE _UNICODE) # C-runtime
+  target_compile_definitions(chillerbot_reply PRIVATE NTDDI_VERSION=0x06000000) # Minimum OS version (new macro, since Vista)
+  target_compile_definitions(chillerbot_reply PRIVATE _WIN32_WINNT=0x0600) # Minimum OS version (old macro, both must be defined)
+  target_compile_definitions(chillerbot_reply PRIVATE UNICODE) # Windows headers
+  target_compile_definitions(chillerbot_reply PRIVATE _UNICODE) # C-runtime
 
   if(MSVC)
     # https://github.com/chillerbot/chillerbot_reply/issues/2
