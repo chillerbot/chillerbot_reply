@@ -80,7 +80,7 @@ add_library(chillerbot_reply ${LIB_SOURCE_FILES})
 add_subdirectory(src/external/ddnet_base)
 
 target_include_directories(chillerbot_reply PUBLIC src)
-include_directories(include)
+target_include_directories(chillerbot_reply PUBLIC include)
 
 set(DBG $<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>)
 set(PLATFORM_LIBS)
@@ -118,6 +118,7 @@ target_link_libraries(chillerbot_reply PRIVATE ddnet_base ${PLATFORM_LIBS})
 
 add_executable(chillerbot_reply_cli ${LIB_SOURCE_FILES} src/tools/chillerbot_reply_cli.cpp)
 target_include_directories(chillerbot_reply_cli PRIVATE src)
+target_include_directories(chillerbot_reply_cli PRIVATE include)
 target_link_libraries(chillerbot_reply_cli ddnet_base ${PLATFORM_LIBS})
 
 # tests
