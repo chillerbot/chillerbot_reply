@@ -1,32 +1,45 @@
-name: Build
+name: Check clang-tidy
 
 on:
   push:
+    branches-ignore:
+      - gh-readonly-queue/**
   pull_request:
   merge_group:
 
 jobs:
-  clang-tidy:
+  check-clang-tidy:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
     steps:
-    - uses: actions/checkout@v4
+    - name: Checkout repository
+      uses: actions/checkout@v5
       with:
-        submodules: true
+        submodules: recursive
 
-    - name: Prepare
+    - name: Prepare Linux
       run: |
         sudo apt-get update -y
-        sudo apt-get install -y pkg-config cmake cmake build-essential clang-tidy ninja-build
+        sudo apt-get install \
+          clang-20 \
+          clang-tidy-20 \
+          cmake \
+          lld-20 \
+          ninja-build \
+          pkg-config \
+          -y
 
     - name: Build with clang-tidy
       run: |
+        clang-tidy-20 --version
         mkdir clang-tidy
         cd clang-tidy
-        cmake -G Ninja -DCMAKE_CXX_CLANG_TIDY="clang-tidy;-warnings-as-errors=*" -DCMAKE_C_CLANG_TIDY="clang-tidy;-warnings-as-errors=*" \
+        TIDY_FLAGS="-Werror"
+        export CXXFLAGS="$TIDY_FLAGS"
+        cmake -G Ninja \
+          -DCMAKE_CXX_COMPILER=clang++-20 \
+          -DCMAKE_C_COMPILER=clang-20 \
+          -DCMAKE_CXX_CLANG_TIDY="clang-tidy-20;-warnings-as-errors=*" \
+          -DCMAKE_C_CLANG_TIDY="clang-tidy-20;-warnings-as-errors=*" \
           -DCMAKE_BUILD_TYPE=Debug \
-          -DTWBL_DEBUG=ON \
           -Werror=dev ..
         cmake --build . --config Debug
-
