@@ -100,26 +100,31 @@ namespace LangParser
 		return false;
 	}
 
-	bool IsAskToAsk(const char *pMessage, const char *pMessageAuthor, char *pResponse, int SizeOfResponse)
+	bool IsAskToAsk(const char *pMessage, int MsgLenWithoutPing, const char *pMessageAuthor, char *pResponse, int SizeOfResponse)
 	{
 		if(pResponse)
 			pResponse[0] = '\0';
+		if(MsgLenWithoutPing == 0)
+		{
+			// convienience fallback for unit tests
+			// that do not contain a ping
+			MsgLenWithoutPing = str_length(pMessage);
+		}
 		// i have a question
 		if(!str_find(pMessage, "?"))
 		{
 			const char *pHave = str_find_nocase(pMessage, "have ");
 			if(!pHave)
 				pHave = str_find_nocase(pMessage, "has ");
-			if(!pHave)
-				pHave = str_find_nocase(pMessage, "i ");
+			bool HaveQuestion = false;
 			if(pHave)
+				HaveQuestion = str_find_nocase(pHave, "questio") || str_find_nocase(pHave, "qustion");
+
+			if(HaveQuestion || MsgLenWithoutPing < 14)
 			{
-				if(str_find_nocase(pHave, "questio") || str_find_nocase(pHave, "qustion"))
-				{
-					if(pResponse)
-						str_format(pResponse, SizeOfResponse, "%s If you have a question just ask.", pMessageAuthor ? pMessageAuthor : "");
-					return true;
-				}
+				if(pResponse)
+					str_format(pResponse, SizeOfResponse, "%s If you have a question just ask.", pMessageAuthor ? pMessageAuthor : "");
+				return true;
 			}
 		}
 		// can i ask a question

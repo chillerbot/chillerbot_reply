@@ -29,7 +29,7 @@ namespace LangParser
 	// returns beginning of match or NULL
 	const char *FindWord(const char *pText, const char *pWord);
 
-	bool IsAskToAsk(const char *pMessage, const char *pMessageAuthor = nullptr, char *pResponse = nullptr, int SizeOfResponse = 0);
+	bool IsAskToAsk(const char *pMessage, int MsgLenWithoutPing = 0, const char *pMessageAuthor = nullptr, char *pResponse = nullptr, int SizeOfResponse = 0);
 	bool IsAskToAskGerman(const char *pMessage, const char *pMessageAuthor = nullptr, char *pResponse = nullptr, int SizeOfResponse = 0);
 
 	bool IsGreeting(const char *pMsg);

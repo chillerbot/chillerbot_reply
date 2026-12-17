@@ -602,7 +602,7 @@ bool CChillerBotReply::Reply(const CChillerBotReplyChatMessage *pMsg, char *pRep
 		return true;
 	}
 	// ask to ask
-	if(LangParser::IsAskToAsk(m_pMessage, m_pMessageAuthor, m_pReplyBuf, m_ReplyBufLen))
+	if(LangParser::IsAskToAsk(m_pMessage, MsgLen - NameLen, m_pMessageAuthor, m_pReplyBuf, m_ReplyBufLen))
 		return true;
 
 	// got weapon?
