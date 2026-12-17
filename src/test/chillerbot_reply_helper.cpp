@@ -5,7 +5,7 @@
 
 #include <cstdio>
 
-void ExpectReply(const char *pMessage, const char *pExpectedReply, CChillerBotReplyContext Context)
+void ExpectReply(const char *pMessage, const char *pExpectedReply, int Line, const char *pFilename, CChillerBotReplyContext Context)
 {
 	CChillerBotReply Bot;
 	char aReply[512];
@@ -14,7 +14,8 @@ void ExpectReply(const char *pMessage, const char *pExpectedReply, CChillerBotRe
 	Message.m_pMessage = pMessage;
 	Bot.m_Context = Context;
 	Bot.Reply(&Message, aReply, sizeof(aReply));
-	EXPECT_STREQ(aReply, pExpectedReply);
+
+	_expect_streq(aReply, pExpectedReply, Line, pFilename);
 }
 
 void ExpectReplyContains(const char *pMessage, const char *pExpectedNeedle, CChillerBotReplyContext Context)

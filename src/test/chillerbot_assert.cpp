@@ -17,14 +17,14 @@ void _test_fail()
 	exit(1);
 }
 
-int _expect_streq(const char *Actual, const char *Expected, int Line)
+int _expect_streq(const char *Actual, const char *Expected, int Line, const char *pFilename)
 {
 	if(!strcmp(Actual, Expected))
 	{
 		_test_ok();
 		return 0;
 	}
-	fprintf(stderr, "assert failed in line %d\n", Line);
+	fprintf(stderr, "assert failed in %s:%d\n", pFilename, Line);
 	fprintf(stderr, "expected: \"%s\"\n", Expected);
 	fprintf(stderr, "     got: \"%s\"\n", Actual);
 	_test_fail();

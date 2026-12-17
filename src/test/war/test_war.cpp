@@ -17,7 +17,7 @@ static void TestBasic()
 
 	CChillerBotReplyContext Context;
 	Context.m_pfnGetWarClansStr = MockGetWarClansStr;
-	ExpectReply("testo1 which clans do you war?", "testo1 I war those clans: foo, bar, baz", Context);
+	ExpectReply("testo1 which clans do you war?", "testo1 I war those clans: foo, bar, baz", __LINE__, __FILE__, Context);
 }
 
 int main()

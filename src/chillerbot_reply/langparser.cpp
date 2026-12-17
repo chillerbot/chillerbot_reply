@@ -119,8 +119,12 @@ namespace LangParser
 			bool HaveQuestion = false;
 			if(pHave)
 				HaveQuestion = str_find_nocase(pHave, "questio") || str_find_nocase(pHave, "qustion");
+			if(!pHave && !HaveQuestion && MsgLenWithoutPing < 14)
+			{
+				HaveQuestion = str_find_nocase(pMessage, "questio") || str_find_nocase(pMessage, "qustion");
+			}
 
-			if(HaveQuestion || MsgLenWithoutPing < 14)
+			if(HaveQuestion)
 			{
 				if(pResponse)
 					str_format(pResponse, SizeOfResponse, "%s If you have a question just ask.", pMessageAuthor ? pMessageAuthor : "");
